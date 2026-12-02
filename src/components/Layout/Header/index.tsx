@@ -1,4 +1,5 @@
 import classNames from '@utils/classNames';
+import FavoritesButton from './FavoritesButton';
 import styles from './header.module.css';
 
 interface IProps {
@@ -10,7 +11,10 @@ export default function Header(props: Readonly<IProps>) {
 
     return (
         <div className={ classNames(className, styles.header) }>
-            Header
+            <div className={ styles.email }>
+                E-mail: TODO:
+            </div>
+            <FavoritesButton />
         </div>
     );
 }

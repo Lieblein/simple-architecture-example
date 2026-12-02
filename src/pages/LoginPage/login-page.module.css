@@ -1,0 +1,21 @@
+.page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 80px 60px;
+    box-shadow: 0 2px 8px var(--box-shadow-1);
+    background-color: var(--color-primary-light);
+}
+
+.error {
+    color: var(--color-error-dark);
+    padding: 6px 16px;
+    font-size: 14px;
+}

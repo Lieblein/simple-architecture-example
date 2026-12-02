@@ -3,7 +3,6 @@ import LoaderOverlay from '@components/LoaderOverlay';
 import ShowCard from './ShowCard';
 import ShowsFilter from './ShowsFilter';
 import ShowCardSkeleton from './ShowCardSkeleton';
-import FavoritesButton from './FavoritesButton';
 import usePresenter from './logic/usePresenter';
 import styles from './show-list-page.module.css';
 
@@ -17,7 +16,6 @@ export default function ShowListPage() {
 
     return (
         <div className={ styles.page }>
-            <FavoritesButton />
             <ShowsFilter />
             {
                 pageShows.length > 0 &&

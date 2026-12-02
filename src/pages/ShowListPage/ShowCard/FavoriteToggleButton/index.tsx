@@ -1,5 +1,5 @@
 import classNames from '@utils/classNames';
-import StarIcon from '../../components/StarIcon';
+import StarIcon from '@components/StarIcon';
 import usePresenter from './logic/usePresenter';
 import { type IProps } from './types';
 import styles from './favorite-toggle-button.module.css';

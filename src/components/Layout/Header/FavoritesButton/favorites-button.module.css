@@ -1,0 +1,14 @@
+.button {
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 60px;
+    width: 60px;
+    transition: background-color .2s;
+
+    &:hover {
+        background-color: var(--color-primary-dark);
+        opacity: 1;
+    }
+}

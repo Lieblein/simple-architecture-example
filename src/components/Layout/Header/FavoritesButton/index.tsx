@@ -1,6 +1,6 @@
 import Button from '@components/Button';
 import Popover from '@components/Popover';
-import StarIcon from '../components/StarIcon';
+import StarIcon from '@components/StarIcon';
 import usePresenter from './logic/usePresenter';
 import styles from './favorites-button.module.css';
 import FavoriteList from './FavoriteList';

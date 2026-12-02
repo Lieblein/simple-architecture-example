@@ -1,5 +1,5 @@
 import classNames from '@utils/classNames';
-import Notification from '../Notification';
+import Notification from './Notification';
 import usePresenter from './logic/usePresenter';
 import styles from './notifications.module.css';
 

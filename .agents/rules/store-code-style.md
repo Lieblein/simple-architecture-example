@@ -24,6 +24,7 @@ export const useShowListStore = create((set) => ({
 export const selectPageShows = ({ shows, activePage }) => getListForPage(shows, activePage, itemsPerPage);
 ```
 - Храним данные в нормализованном виде. Для нормализации используем Map, объекты не используем.
+- **По умолчанию immer не добавляем**. Добавляем только когда мутируем данные вглубь: объекты, массивы, Map, Set. Если хочется воспользоваться `lodash/cloneDeep`, `structuredClone` или spread-оператором — это сигнал, что нужен `immer`.
 - Если необходимо мутировать данные, то используем **immer**:
 ```ts
 import { create } from 'zustand';
