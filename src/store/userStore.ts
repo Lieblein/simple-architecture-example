@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
 import { type IUser } from '@api/user';
 
 interface IUserState {
@@ -13,13 +14,21 @@ interface IUserActions {
 
 type UserStore = IUserState & IUserActions;
 
-const useUserStore = create<UserStore>()((set) => ({
-    user: null,
-    access_token: null,
+const useUserStore = create<UserStore>()(
+    persist(
+        (set) => ({
+            user: null,
+            access_token: null,
 
-    setUser: (user, access_token) => set({ user, access_token }),
+            setUser: (user, access_token) => set({ user, access_token }),
 
-    reset: () => set({ user: null, access_token: null }),
-}));
+            reset: () => set({ user: null, access_token: null }),
+        }),
+        {
+            name: 'auth',
+            storage: createJSONStorage(() => localStorage),
+        }
+    )
+);
 
 export default useUserStore;

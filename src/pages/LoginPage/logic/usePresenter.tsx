@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import random from 'lodash/random';
 import { calculateBorderRadius } from '@tasks/borderRadius';
-import validateEmail from '@tasks/validateEmail';
+import validateEmail from './tasks/validateEmail';
+import login from './tasks/login';
+import { useNavigate } from '@tanstack/react-router';
 
 export default function usePresenter() {
     const borderRadius = useMemo(
@@ -21,7 +23,10 @@ export default function usePresenter() {
         setError(validateEmail(value));
     };
 
-    const onSubmit = (event: React.MouseEvent) => {
+    const [isFetching, setIsFetching] = useState(false);
+    const navigate = useNavigate();
+
+    const onSubmit = async (event: React.MouseEvent) => {
         event.preventDefault();
 
         const error = validateEmail(email);
@@ -29,12 +34,23 @@ export default function usePresenter() {
         if (error) {
             return;
         }
+
+        try {
+            setIsFetching(true);
+            await login(email);
+            navigate({ to: '/' });
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Login failed');
+        } finally {
+            setIsFetching(false);
+        }
     };
 
     return {
         borderRadius,
         email,
         error,
+        isFetching,
         onChangeEmail,
         onSubmit,
     };

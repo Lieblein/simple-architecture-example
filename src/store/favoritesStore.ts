@@ -10,6 +10,7 @@ interface IFavoritesActions {
     setFavorites: (favoriteShows: Map<number, IShow>) => void;
     addToFavorites: (show: IShow) => void;
     deleteFromFavorites: (show: IShow) => void;
+    resetFavorites: () => void;
 }
 
 type FavoritesStore = IFavoritesState & IFavoritesActions;
@@ -27,6 +28,8 @@ const useFavoritesStore = create<FavoritesStore>()(
         deleteFromFavorites: (show) => set((state) => {
             state.favoriteShows.delete(show.id);
         }),
+
+        resetFavorites: () => set({ favoriteShows: new Map() }),
     })),
 );
 

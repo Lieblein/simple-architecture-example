@@ -154,3 +154,50 @@ export default function usePresenter() {
 - нет никакой логики, только мостик для данных и обработчик,
 - использование `useShallow`,
 - `onChangeActivePage` названа правильно, не содержит логику, только вызывает task.
+
+## Запрещено: проксировать props в View
+
+**Нельзя** пробрасывать props через usePresenter в View. View должен сам читать props напрямую.
+
+**Плохой код:**
+```tsx
+import { type IProps } from '../types';
+
+export default function usePresenter(props: Readonly<IProps>) {
+    const { className } = props; // ЛИШНЕЕ! className не используется в Presenter
+
+    return { className }; // Проксируем className обратно — это бессмысленно
+}
+```
+```tsx
+export default function LogoutButton(props: Readonly<IProps>) {
+    const { className } = usePresenter(props); // className пришёл через Presenter без причины
+
+    return (
+        <Button className={ className ?? styles.button }>
+            ...
+        </Button>
+    );
+}
+```
+
+**Правильный код:**
+```tsx
+export default function usePresenter() {
+    return {}; // Presenter не занимается передачей props
+}
+```
+```tsx
+export default function LogoutButton(props: Readonly<IProps>) {
+    const { className } = props; // View читает props напрямую
+    const {} = usePresenter();
+
+    return (
+        <Button className={ classNames(className, styles.button) }>
+            ...
+        </Button>
+    );
+}
+```
+
+Если className (или другие данные в props) не используется в usePresenter для изменения логики (например, для условного класса), он не должен попадать в usePresenter. View может получить его из props напрямую.

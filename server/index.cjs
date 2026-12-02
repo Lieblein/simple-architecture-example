@@ -136,6 +136,20 @@ app.delete('/api/favorite/:showId', (req, res) => {
     res.json({ isFavorite: false, showId: id });
 });
 
+const users = new Map();
+
+app.post('/api/login', (req, res) => {
+    const { email } = req.body;
+
+    if (!email) {
+        return res.status(400).json({ error: 'Empty email' });
+    }
+
+    const access_token = `token_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    users.set(access_token, { email });
+    res.json({ access_token, user: { email } });
+});
+
 const PORT = 3001;
 app.listen(PORT, () => {
     console.log(`Backend server running on http://localhost:${PORT}`);

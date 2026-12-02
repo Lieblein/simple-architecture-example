@@ -11,3 +11,9 @@
 .email {
     color: var(--color-text-primary);
 }
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}

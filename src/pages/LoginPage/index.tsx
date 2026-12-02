@@ -8,6 +8,7 @@ export default function LoginPage() {
         borderRadius,
         email,
         error,
+        isFetching,
         onChangeEmail,
         onSubmit,
     } = usePresenter();
@@ -20,6 +21,7 @@ export default function LoginPage() {
             >
                 <div>
                     <Input
+                        className={ styles.input }
                         name='email'
                         value={ email }
                         onChange={ onChangeEmail }
@@ -35,6 +37,7 @@ export default function LoginPage() {
                 <Button
                     type='submit'
                     onClick={ onSubmit }
+                    disabled={ isFetching }
                 >
                     Войти
                 </Button>
