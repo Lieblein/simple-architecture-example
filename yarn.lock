@@ -583,6 +583,64 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tanstack/history@npm:1.162.5":
+  version: 1.162.5
+  resolution: "@tanstack/history@npm:1.162.5"
+  checksum: 10/f15d7d0cf2eb9e77b9ed6103ee545028c405b3321904908b15faa169cc84e80b889dd867d4664f8fa7d9ee8be7db8e570ad6d62d3d5286fdf584807f5b77f9b8
+  languageName: node
+  linkType: hard
+
+"@tanstack/react-router@npm:^1.170.46":
+  version: 1.170.46
+  resolution: "@tanstack/react-router@npm:1.170.46"
+  dependencies:
+    "@tanstack/history": "npm:1.162.5"
+    "@tanstack/react-store": "npm:^0.11.2"
+    "@tanstack/router-core": "npm:1.171.39"
+    isbot: "npm:^5.1.22"
+  peerDependencies:
+    react: ">=18.0.0 || >=19.0.0"
+    react-dom: ">=18.0.0 || >=19.0.0"
+  checksum: 10/73f31be010cf90986bc71cc8e7af7115ba97af880958576dd6df2ca624b58b1255796cb9d8f249468a6ad2a609ed3b24ac2bf800df28b91a92d477015371bf52
+  languageName: node
+  linkType: hard
+
+"@tanstack/react-store@npm:^0.11.2":
+  version: 0.11.4
+  resolution: "@tanstack/react-store@npm:0.11.4"
+  dependencies:
+    "@tanstack/store": "npm:0.11.3"
+    use-sync-external-store: "npm:^1.6.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/5ce0ab002c95eeaa8f62b1a32095d678cdba203dac0cbe51763ec213607ba76fe790ed0b7b3cc05be9798c1c654ab9dfc10340d13d4f098486239bed15172ff0
+  languageName: node
+  linkType: hard
+
+"@tanstack/router-core@npm:1.171.39":
+  version: 1.171.39
+  resolution: "@tanstack/router-core@npm:1.171.39"
+  dependencies:
+    "@tanstack/history": "npm:1.162.5"
+    cookie-es: "npm:^3.0.0"
+    seroval: "npm:^1.6.7"
+    seroval-plugins: "npm:^1.6.7"
+  checksum: 10/897947814fd938a4b55a8c14c76a98ffbbc2d87d66f242653e27bad997ea92f12d729faa9cbabdb7d96ece35df7186ea73c2193620ce5779c3ee53b66b9b7822
+  languageName: node
+  linkType: hard
+
+"@tanstack/store@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@tanstack/store@npm:0.11.3"
+  checksum: 10/fc9a7a0d2824cf56f0bbfcc15168f86e69505b4ef7f50b80a8fdd39b5ee23ef522dff9c9244fa6169f84ea3c3f9ad1466c7887df442dd3c44dbf5806ff945243
+  languageName: node
+  linkType: hard
+
 "@types/body-parser@npm:*":
   version: 1.19.6
   resolution: "@types/body-parser@npm:1.19.6"
@@ -1230,6 +1288,13 @@ __metadata:
   version: 2.0.0
   resolution: "convert-source-map@npm:2.0.0"
   checksum: 10/c987be3ec061348cdb3c2bfb924bec86dea1eacad10550a85ca23edb0fe3556c3a61c7399114f3331ccb3499d7fd0285ab24566e5745929412983494c3926e15
+  languageName: node
+  linkType: hard
+
+"cookie-es@npm:^3.0.0":
+  version: 3.1.1
+  resolution: "cookie-es@npm:3.1.1"
+  checksum: 10/e40083c42d0e3a4b3caa271775858f8e6cdd31f24b9c445ff08d7a8f4dc01069fc82012bdf1602d5a03fa1d75aba51a3dd33cd8a5db639db2ed17bcfd650f4bc
   languageName: node
   linkType: hard
 
@@ -2490,6 +2555,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"isbot@npm:^5.1.22":
+  version: 5.2.5
+  resolution: "isbot@npm:5.2.5"
+  checksum: 10/1b2b2c082e55544948978c25d825e08a832e26c535e410312ca36e9151e27e333fa9233d9dfa343a41765c326df00acb72e8f06fd60c98c2728ecd9f5ddd6e83
+  languageName: node
+  linkType: hard
+
 "isexe@npm:^2.0.0":
   version: 2.0.0
   resolution: "isexe@npm:2.0.0"
@@ -3437,6 +3509,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"seroval-plugins@npm:^1.6.7":
+  version: 1.8.1
+  resolution: "seroval-plugins@npm:1.8.1"
+  peerDependencies:
+    seroval: ^1.8.0
+  checksum: 10/16a492930055370a032ba9c2d2584d5f8d8febce923dfbe3841373cffcaf84f28cca9e1159846205e6bfb3b22f3710b85abbabc391001a0cd435175cd470747e
+  languageName: node
+  linkType: hard
+
+"seroval@npm:^1.6.7":
+  version: 1.8.3
+  resolution: "seroval@npm:1.8.3"
+  checksum: 10/1eedc30624408b3ac85aa6fa12bd428963708eb00dfc88aff0f852dc7c60e0dc98bf27d42bfc8460341d8542b254a600a9e7c3871487ec8054610f97fc219718
+  languageName: node
+  linkType: hard
+
 "serve-static@npm:^2.2.0":
   version: 2.2.1
   resolution: "serve-static@npm:2.2.1"
@@ -3569,6 +3657,7 @@ __metadata:
   resolution: "simple-architecture-example@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
+    "@tanstack/react-router": "npm:^1.170.46"
     "@types/cors": "npm:^2"
     "@types/express": "npm:^5"
     "@types/lodash": "npm:^4.17.27"
@@ -3939,6 +4028,15 @@ __metadata:
   dependencies:
     punycode: "npm:^2.1.0"
   checksum: 10/b271ca7e3d46b7160222e3afa3e531505161c9a4e097febae9664e4b59912f4cbe94861361a4175edac3a03fee99d91e44b6a58c17a634bc5a664b19fc76fbcb
+  languageName: node
+  linkType: hard
+
+"use-sync-external-store@npm:^1.6.0":
+  version: 1.7.0
+  resolution: "use-sync-external-store@npm:1.7.0"
+  peerDependencies:
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10/cc102e193d079dda118846627f97ac8d34059ae7e1112188ed6330bd42a6b31c209cbb39923d4d663ddc42e5969913015778397131fcd3249909756c88ba9906
   languageName: node
   linkType: hard
 

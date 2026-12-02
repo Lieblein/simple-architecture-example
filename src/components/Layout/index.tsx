@@ -1,12 +1,11 @@
-import React from 'react';
-
+import { type ReactNode } from 'react';
 import classNames from '@utils/classNames';
 import Notifications from './Notifications';
 import styles from './layout.module.css';
 
 interface IProps {
     className?: string;
-    children: React.ReactNode;
+    children: ReactNode;
 }
 
 export default function Layout(props: Readonly<IProps>) {

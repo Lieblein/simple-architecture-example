@@ -1,13 +1,13 @@
 import { enableMapSet } from 'immer';
+import { Outlet } from '@tanstack/react-router';
 import Layout from '@components/Layout';
-import ShowListPage from './pages/ShowListPage';
 
 enableMapSet();
 
 export default function App() {
-  return (
-    <Layout>
-      <ShowListPage />
-    </Layout>
-  );
+    return (
+        <Layout>
+            <Outlet />
+        </Layout>
+    );
 }
