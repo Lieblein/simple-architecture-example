@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import classNames from '@utils/classNames';
 import Notifications from './Notifications';
+import Header from './Header';
 import styles from './layout.module.css';
 
 interface IProps {
@@ -13,7 +14,10 @@ export default function Layout(props: Readonly<IProps>) {
 
     return (
         <div className={ classNames(className, styles.layout) }>
-            { children }
+            <Header />
+            <div className={ styles.content }>
+                { children }
+            </div>
             <Notifications />
         </div>
     );

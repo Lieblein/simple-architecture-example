@@ -14,7 +14,7 @@ export default function usePresenter(props: Readonly<IProps>) {
     );
 
     const onClick = (genre: string) => {
-        const newGenres = toggleGenre(genre, options);
+        const newGenres = toggleGenre(genre, value);
         onChange(newGenres);
     };
 

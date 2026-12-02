@@ -1,0 +1,5 @@
+.header {
+    height: var(--header-height);
+    background-color: var(--color-primary);
+    box-shadow: 0 8px 24px var(--box-shadow-2);
+}
