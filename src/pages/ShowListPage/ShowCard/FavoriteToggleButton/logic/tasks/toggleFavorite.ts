@@ -3,6 +3,7 @@ import useFavoritesStore from '@store/favoritesStore';
 import useUserStore from '@store/userStore';
 import addNotification from '@tasks/addNotification';
 import sendRequest from '@tasks/sendRequest';
+import { saveFavoritesToStorage } from '@tasks/favoritesStorage';
 
 export default async function toggleFavorite(show: IShow, newIsFavorite: boolean) {
     const access_token = useUserStore.getState().access_token;
@@ -31,6 +32,9 @@ export default async function toggleFavorite(show: IShow, newIsFavorite: boolean
         } else {
             useFavoritesStore.getState().deleteFromFavorites(show);
         }
+
+        const favoriteShows = useFavoritesStore.getState().favoriteShows;
+        saveFavoritesToStorage(favoriteShows);
 
         return newIsFavorite;
     } catch (error) {

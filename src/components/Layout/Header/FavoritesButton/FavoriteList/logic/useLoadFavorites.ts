@@ -15,5 +15,5 @@ export default function useLoadFavorites() {
         [],
     );
 
-    return isLoading;
+    return { isLoading };
 }
