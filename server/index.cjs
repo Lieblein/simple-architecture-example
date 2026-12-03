@@ -7,7 +7,7 @@ app.use(express.json());
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const cache = {};
-const favorites = new Map();
+const favoritesByUser = new Map();
 
 const TVMAZE_BASE_URL = 'https://api.tvmaze.com';
 const TVMAZE_TIMEOUT_MS = 400;
@@ -61,6 +61,17 @@ function paginate(list, page, size) {
         size,
         items,
     };
+}
+
+function getUserIdFromAuth(req) {
+    const prefix = 'Bearer ';
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith(prefix)) {
+        return null;
+    }
+    const token = authHeader.slice(prefix.length);
+    const user = users.get(token);
+    return user ? token : null;
 }
 
 app.get('/api/search/show', async (req, res) => {
@@ -118,21 +129,47 @@ app.get('/api/search/show', async (req, res) => {
 });
 
 app.get('/api/favorite', (req, res) => {
-    res.json(Array.from(favorites.values()));
+    const userId = getUserIdFromAuth(req);
+    if (!userId) {
+        return res.status(401).json({ error: 'Unauthorized' });
+    }
+
+    const userFavorites = favoritesByUser.get(userId) || new Map();
+    res.json(Array.from(userFavorites.values()));
 });
 
 app.post('/api/favorite/:showId', (req, res) => {
+    const userId = getUserIdFromAuth(req);
+    if (!userId) {
+        return res.status(401).json({ error: 'Unauthorized' });
+    }
+
     const { showId } = req.params;
     const id = parseInt(showId, 10);
     const show = req.body;
-    favorites.set(id, show);
+
+    if (!favoritesByUser.has(userId)) {
+        favoritesByUser.set(userId, new Map());
+    }
+    favoritesByUser.get(userId).set(id, show);
+
     res.json({ isFavorite: true, showId: id });
 });
 
 app.delete('/api/favorite/:showId', (req, res) => {
+    const userId = getUserIdFromAuth(req);
+    if (!userId) {
+        return res.status(401).json({ error: 'Unauthorized' });
+    }
+
     const { showId } = req.params;
     const id = parseInt(showId, 10);
-    favorites.delete(id);
+
+    const userFavorites = favoritesByUser.get(userId);
+    if (userFavorites) {
+        userFavorites.delete(id);
+    }
+
     res.json({ isFavorite: false, showId: id });
 });
 

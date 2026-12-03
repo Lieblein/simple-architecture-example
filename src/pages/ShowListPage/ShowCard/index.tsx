@@ -14,6 +14,7 @@ export default function ShowCard(props: Readonly<IProps>) {
 
     const {
         borderRadius,
+        showFavoriteButton,
     } = usePresenter(props);
 
     return (
@@ -25,7 +26,10 @@ export default function ShowCard(props: Readonly<IProps>) {
                 <h4 className={ styles.name }>
                     { name.toLowerCase() }
                 </h4>
-                <FavoriteToggleButton show={ show } />
+                {
+                    showFavoriteButton &&
+                    <FavoriteToggleButton show={ show } />
+                }
             </div>
             <div className={ styles.imageContainer }>
                 {

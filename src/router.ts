@@ -5,7 +5,7 @@ import {
 } from '@tanstack/react-router';
 import ShowListPage from './pages/ShowListPage';
 import LoginPage from './pages/LoginPage';
-import App from './components/App';
+import App from './App';
 
 
 const rootRoute = createRootRoute({ component: App });
