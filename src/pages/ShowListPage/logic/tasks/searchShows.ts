@@ -1,9 +1,8 @@
-import { type IShow } from '@api/show';
-import sendRequest from '@tasks/sendRequest';
 import addNotification from '@tasks/addNotification';
 import useShowListStore from '@store/showListStore';
+import { searchShows as searchShowsApi, type ISearchShowsParams } from '@libs/api';
+import useUserStore from '@store/userStore';
 
-const ITEMS_PER_PAGE = 3;
 const DEBOUNCE_TIMEOUT = 200;
 
 let abortController: AbortController | null = null;
@@ -22,44 +21,6 @@ const clearDebounceTimer = () => {
         debounceTimer = null;
     }
 };
-
-interface ISearchShowsParams {
-    query: string;
-    page: number;
-    genres: string[];
-}
-
-interface ISearchShowsResponse {
-    total: number;
-    page: number;
-    size: number;
-    items: IShow[];
-    genres: string[];
-}
-
-async function loadShows(
-    params: ISearchShowsParams,
-    abortControllerSignal: AbortSignal,
-) {
-    const { query, page, genres } = params;
-
-    const queryParams = new URLSearchParams({
-        q: query.trim(),
-        page: String(page),
-        size: String(ITEMS_PER_PAGE),
-    });
-
-    if (genres.length > 0) {
-        queryParams.set('genres', genres.join(','));
-    }
-
-    return await sendRequest<ISearchShowsResponse>(
-        'GET',
-        `/api/search/show?${queryParams.toString()}`,
-        undefined,
-        { abortControllerSignal },
-    );
-}
 
 export default function searchShows(params: ISearchShowsParams) {
     const { query, page, genres } = params;
@@ -91,12 +52,13 @@ export default function searchShows(params: ISearchShowsParams) {
                 setIsLoading(true);
 
                 const abortControllerSignal = updateAbortController();
+                const access_token = useUserStore.getState().access_token;
                 const {
                     items,
                     total,
                     size,
                     genres: availableGenres,
-                } = await loadShows(params, abortControllerSignal);
+                } = await searchShowsApi(params, access_token, abortControllerSignal);
 
                 setShows(items);
                 setTotalPages(Math.ceil(total / size) || 1);

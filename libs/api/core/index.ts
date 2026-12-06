@@ -1,14 +1,16 @@
-import useUserStore from '@store/userStore';
+export type RequestMethod = 'GET' | 'POST' | 'DELETE' | 'PATCH' | 'PUT';
 
-type RequestMethod = 'GET' | 'POST' | 'DELETE' | 'PATCH' | 'PUT';
+interface IRequestOptions {
+    abortControllerSignal?: AbortSignal;
+}
 
-export default async function sendRequest<Response>(
+export async function sendRequest<Response>(
     method: RequestMethod,
     url: string,
+    access_token: string | null,
     body?: object,
-    options: { abortControllerSignal?: AbortSignal;  } = {},
+    options: IRequestOptions = {},
 ): Promise<Response> {
-    const access_token = useUserStore.getState().access_token;
     const headers: Record<string, string> = {};
 
     if (body) {

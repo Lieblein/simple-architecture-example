@@ -2,7 +2,7 @@ import { type IShow } from '@api/show';
 import useFavoritesStore from '@store/favoritesStore';
 import useUserStore from '@store/userStore';
 import addNotification from '@tasks/addNotification';
-import sendRequest from '@tasks/sendRequest';
+import { toggleFavorite as toggleFavoriteApi } from '@libs/api';
 import { saveFavoritesToStorage } from '@tasks/favoritesStorage';
 
 export default async function toggleFavorite(show: IShow, newIsFavorite: boolean) {
@@ -13,12 +13,7 @@ export default async function toggleFavorite(show: IShow, newIsFavorite: boolean
     }
 
     try {
-        const method = newIsFavorite ? 'POST' : 'DELETE';
-        await sendRequest(
-            method,
-            `/api/favorite/${show.id}`,
-            newIsFavorite ? show : undefined,
-        );
+        await toggleFavoriteApi(show, newIsFavorite, access_token);
 
         addNotification(
             newIsFavorite
