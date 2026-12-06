@@ -13,6 +13,7 @@ export default defineConfig({
       '@store': path.resolve(__dirname, './src/store'),
       '@components': path.resolve(__dirname, './src/components'),
       '@tasks': path.resolve(__dirname, './src/tasks'),
+      '@libs': path.resolve(__dirname, './libs'),
     },
   },
   css: {

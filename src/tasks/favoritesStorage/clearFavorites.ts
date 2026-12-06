@@ -1,5 +1,7 @@
-import { getStorageKey } from './utils';
+import { clearFavoritesFromStorage as clearStorage } from '@libs/externalStorage';
+import useUserStore from '@store/userStore';
 
 export default function clearFavoritesFromStorage(): void {
-    localStorage.removeItem(getStorageKey());
+    const email = useUserStore.getState().user?.email ?? null;
+    clearStorage(email);
 }

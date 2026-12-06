@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { type IUser } from '@api/user';
+import { createExternalStorage } from '@libs/externalStorage';
 
 interface IUserState {
     user: IUser | null;
@@ -26,7 +27,7 @@ const useUserStore = create<UserStore>()(
         }),
         {
             name: 'auth',
-            storage: createJSONStorage(() => localStorage),
+            storage: createJSONStorage(createExternalStorage),
         }
     )
 );

@@ -27,7 +27,8 @@
       "@hooks/*": ["src/hooks/*"],
       "@store/*": ["src/store/*"],
       "@components/*": ["src/components/*"],
-      "@tasks/*": ["src/tasks/*"]
+      "@tasks/*": ["src/tasks/*"],
+      "@libs/*": ["libs/*"]
     }
   },
   "include": ["src"],
