@@ -5,12 +5,29 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const featureFlags = {
+    showCardHaveMinimalismDesign: true,
+};
+
+app.get('/api/feature-flags', (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders();
+
+    res.write(`data: ${JSON.stringify(featureFlags)}\n\n`);
+
+    req.on('close', () => {
+        res.end();
+    });
+});
+
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const cache = {};
 const favoritesByUser = new Map();
 
 const TVMAZE_BASE_URL = 'https://api.tvmaze.com';
-const TVMAZE_TIMEOUT_MS = 400;
+const TVMAZE_TIMEOUT_MS = 600;
 
 const DEFAULT_PAGE = 100;
 const DEFAULT_SIZE = 1;

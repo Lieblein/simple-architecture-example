@@ -15,11 +15,12 @@ export default function ShowCard(props: Readonly<IProps>) {
     const {
         borderRadius,
         showFavoriteButton,
+        showCardHaveMinimalismDesign,
     } = usePresenter(props);
 
     return (
         <div
-            className={ classNames(className, styles.card) }
+            className={ classNames(className, styles.card, { [styles.minimalism]: showCardHaveMinimalismDesign }) }
             style={{ borderRadius: borderRadius }}
         >
             <div className={ styles.header }>
