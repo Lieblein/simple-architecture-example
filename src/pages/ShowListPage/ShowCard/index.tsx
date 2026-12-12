@@ -1,4 +1,4 @@
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import FavoriteToggleButton from './FavoriteToggleButton';
 import usePresenter from './logic/usePresenter';
 import styles from './show-card.module.css';

@@ -31,6 +31,6 @@
       "@libs/*": ["libs/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "libs/classNames.ts"],
   "exclude": [".yarn"]
 }

@@ -1,4 +1,4 @@
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import styles from './input.module.css';
 
 export interface IInputProps<Name extends string> extends Omit<React.ButtonHTMLAttributes<HTMLInputElement>, 'onChange'> {

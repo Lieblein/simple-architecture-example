@@ -1,4 +1,4 @@
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import usePresenter from './logic/usePresenter';
 import { type IProps } from './types';
 import styles from './popover.module.css';

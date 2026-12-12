@@ -1,4 +1,4 @@
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import usePresenter from './logic/usePresenter';
 import FavoritesButton from './FavoritesButton';
 import styles from './header.module.css';

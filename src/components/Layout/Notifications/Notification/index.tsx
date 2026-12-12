@@ -1,4 +1,4 @@
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import { type INotification } from '@ui/notification';
 import usePresenter from './logic/usePresenter';
 import styles from './notification.module.css';

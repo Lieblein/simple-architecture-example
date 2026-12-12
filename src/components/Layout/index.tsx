@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import Notifications from './Notifications';
 import Header from './Header';
 import styles from './layout.module.css';

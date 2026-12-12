@@ -1,4 +1,4 @@
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import { type IProps } from './types';
 import usePresenter from './logic/usePresenter';
 import styles from './genre-multiple-select.module.css';

@@ -1,4 +1,4 @@
-import classNames from '@utils/classNames';
+import classNames from '@libs/classNames';
 import Button from '@components/Button';
 import Input from '@components/Input';
 import usePresenter from './logic/usePresenter';
