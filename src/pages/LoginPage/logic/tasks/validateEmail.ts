@@ -1,11 +1,18 @@
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function checkIsEmpty(value: string) {
+    return value.trim() === '';
+}
+
+function checkIsEmail(value: string) {
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return EMAIL_REGEX.test(value);
+}
 
 export default function validateEmail(value: string): string | null {
-    if (value.trim() === '') {
+    if (checkIsEmpty(value)) {
         return 'Email is required';
     }
 
-    if (!EMAIL_REGEX.test(value)) {
+    if (!checkIsEmail(value)) {
         return 'Invalid email format';
     }
 

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import random from 'lodash/random';
-import { calculateBorderRadius } from '@tasks/borderRadius';
+import { calculateBorderRadius } from '@tasks/calculateBorderRadius';
 import validateEmail from './tasks/validateEmail';
 import login from './tasks/login';
 import { useNavigate } from '@tanstack/react-router';
@@ -9,7 +9,6 @@ export default function usePresenter() {
     const borderRadius = useMemo(
         () => {
             const randomId = random(1, 10000);
-
             return calculateBorderRadius(randomId, 20, 100);
         },
         [],

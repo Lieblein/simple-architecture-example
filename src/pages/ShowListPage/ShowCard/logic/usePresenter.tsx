@@ -1,9 +1,8 @@
-import { calculateBorderRadius } from '@tasks/borderRadius';
+import { calculateBorderRadius } from '@tasks/calculateBorderRadius';
 import { IProps } from '../types';
 import { useMemo } from 'react';
 import useUserStore from '@store/userStore';
 import { useFeatureFlags } from '@libs/api';
-
 
 const MIN = 20;
 const MAX = 100;

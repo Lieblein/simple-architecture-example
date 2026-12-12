@@ -22,6 +22,8 @@ const clearDebounceTimer = () => {
     }
 };
 
+const calcTotalPages = (total: number, size: number) => Math.ceil(total / size) || 1;
+
 export default function searchShows(params: ISearchShowsParams) {
     const { query, page, genres } = params;
 
@@ -61,7 +63,10 @@ export default function searchShows(params: ISearchShowsParams) {
                 } = await searchShowsApi(params, access_token, abortControllerSignal);
 
                 setShows(items);
-                setTotalPages(Math.ceil(total / size) || 1);
+
+                const totalPages = calcTotalPages(total, size);
+                setTotalPages(totalPages);
+
                 setAvailableGenres(availableGenres);
             } catch (error) {
                 if (error instanceof Error && error.name === 'AbortError') {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import random from 'lodash/random';
-import { calculateBorderRadius } from '@tasks/borderRadius';
+import { calculateBorderRadius } from '@tasks/calculateBorderRadius';
 
 // TODO: найти этому файлу нормальное место
 
