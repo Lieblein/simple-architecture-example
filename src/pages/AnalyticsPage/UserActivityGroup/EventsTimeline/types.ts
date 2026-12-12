@@ -1,10 +1,13 @@
 import { type IAnalyticsEvent } from '@api/analytics';
 
+export type TimelineEventTone = 'default' | 'success' | 'error';
+
 export interface ITimelineEvent {
     id: string;
     title: string;
-    timeLabel: string;
+    created: string;
     details: string | null;
+    tone: TimelineEventTone;
 }
 
 export interface IProps {

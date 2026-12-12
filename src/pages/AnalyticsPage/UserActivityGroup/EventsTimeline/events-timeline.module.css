@@ -40,6 +40,16 @@
         background-color: var(--color-primary);
         box-shadow: 0 0 0 3px var(--color-primary-light);
     }
+
+    &.error::after {
+        background-color: var(--color-error);
+        box-shadow: 0 0 0 3px var(--color-error-light);
+    }
+
+    &.success::after {
+        background-color: var(--color-success);
+        box-shadow: 0 0 0 3px var(--color-success-light);
+    }
 }
 
 .timeline-item:last-child .marker::before {

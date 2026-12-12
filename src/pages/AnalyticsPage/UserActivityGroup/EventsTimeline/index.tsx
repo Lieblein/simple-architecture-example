@@ -11,12 +11,12 @@ export default function EventsTimeline(props: Readonly<IProps>) {
     return (
         <ol className={ classNames(className, styles.timeline) }>
             {
-                timelineEvents.map(({ id, title, created, details }) => (
+                timelineEvents.map(({ id, title, created, details, tone }) => (
                     <li
                         key={ id }
                         className={ styles.timelineItem }
                     >
-                        <span className={ styles.marker } />
+                        <span className={ classNames(styles.marker, styles[tone]) } />
                         <div className={ styles.event }>
                             <div className={ styles.header }>
                                 <span className={ styles.title }>
