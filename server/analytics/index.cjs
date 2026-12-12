@@ -4,6 +4,7 @@ const { normalizeEvents, AnalyticsValidationError } = require('./normalizeEvents
 const { createAnalyticsStore } = require('./store.cjs');
 
 const DEFAULT_STORAGE_PATH = path.join(__dirname, '..', 'data', 'analytics.json');
+const EVENTS_RESPONSE_DELAY_MS = 300;
 
 /**
  * Поддерживаемые типы событий аналитики.
@@ -31,9 +32,7 @@ const DEFAULT_STORAGE_PATH = path.join(__dirname, '..', 'data', 'analytics.json'
  * @property {string|null} name Название действия или объекта.
  * @property {object} properties Данные события.
  * @property {string|null} userEmail E-mail пользователя в нижнем регистре или `null` для анонимных событий.
- * @property {boolean} isAnonymous Признак того, что событие относится к общему анонимному потоку.
  * @property {string} created Дата и время действия в ISO-формате.
- * @property {string} receivedAt Дата и время получения события сервером в ISO-формате.
  */
 
 /**
@@ -48,9 +47,10 @@ const DEFAULT_STORAGE_PATH = path.join(__dirname, '..', 'data', 'analytics.json'
  *
  * @param {object} [options]
  * @param {string} [options.storagePath] Путь к JSON-файлу для хранения событий.
+ * @param {(req: import('express').Request) => boolean} [options.authorize] Проверка доступа к чтению событий.
  * @returns {import('express').Router}
  */
-function createAnalyticsRouter({ storagePath } = {}) {
+function createAnalyticsRouter({ storagePath, authorize } = {}) {
     const router = express.Router();
     const store = createAnalyticsStore({ filePath: storagePath || DEFAULT_STORAGE_PATH });
 
@@ -78,9 +78,7 @@ function createAnalyticsRouter({ storagePath } = {}) {
         let events;
 
         try {
-            events = normalizeEvents(req.body, {
-                receivedAt: new Date().toISOString(),
-            });
+            events = normalizeEvents(req.body);
         } catch (error) {
             if (error instanceof AnalyticsValidationError) {
                 return res.status(400).json({ error: error.message });
@@ -98,13 +96,21 @@ function createAnalyticsRouter({ storagePath } = {}) {
      * GET /api/analytics/events
      *
      * Возвращает все записанные события всех пользователей без фильтров.
-     * Сортировка: по `created` по убыванию, затем по `receivedAt` по убыванию.
+     * Сортировка: по `created` по убыванию.
      *
      * Ответ `200`:
      * `{ total: number, items: AnalyticsEvent[] }`.
+     *
+     * Ответ отправляется с искусственной задержкой `EVENTS_RESPONSE_DELAY_MS`.
      */
     router.get('/events', (req, res) => {
-        res.json(store.getEvents());
+        if (authorize && !authorize(req)) {
+            return res.status(403).json({ error: 'Forbidden' });
+        }
+
+        setTimeout(() => {
+            res.json(store.getEvents());
+        }, EVENTS_RESPONSE_DELAY_MS);
     });
 
     return router;

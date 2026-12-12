@@ -1,6 +1,8 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const { createAnalyticsRouter } = require('./analytics/index.cjs');
+const { createSessionStore } = require('./auth/store.cjs');
 
 const app = express();
 app.use(cors());
@@ -10,7 +12,11 @@ const featureFlags = {
     showCardHaveMinimalismDesign: true,
 };
 
-const users = new Map();
+const ADMIN_EMAIL = 'admin@gmail.com';
+
+const sessions = createSessionStore({
+    filePath: path.join(__dirname, 'data', 'sessions.json'),
+});
 
 app.get('/api/feature-flags', (req, res) => {
     res.setHeader('Content-Type', 'text/event-stream');
@@ -90,13 +96,25 @@ function getUserIdFromAuth(req) {
         return null;
     }
     const token = authHeader.slice(prefix.length);
-    const user = users.get(token);
+    const user = sessions.getSession(token);
     return user ? token : null;
 }
 
 app.use(
     '/api/analytics',
-    createAnalyticsRouter(),
+    createAnalyticsRouter({
+        authorize: (req) => {
+            const token = getUserIdFromAuth(req);
+
+            if (!token) {
+                return false;
+            }
+
+            const user = sessions.getSession(token);
+
+            return user?.email?.trim().toLowerCase() === ADMIN_EMAIL;
+        },
+    }),
 );
 
 app.get('/api/search/show', async (req, res) => {
@@ -206,7 +224,7 @@ app.post('/api/login', (req, res) => {
     }
 
     const access_token = `token_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-    users.set(access_token, { email });
+    sessions.addSession(access_token, { email });
     res.json({ access_token, user: { email } });
 });
 

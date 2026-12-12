@@ -122,11 +122,10 @@ function extractRawEvents(payload) {
  * Валидирует одно событие и добавляет служебные поля.
  *
  * @param {unknown} input
- * @param {{ receivedAt: string }} context
  * @returns {object}
  * @throws {AnalyticsValidationError}
  */
-function normalizeEvent(input, { receivedAt }) {
+function normalizeEvent(input) {
     if (!isPlainObject(input)) {
         throw new AnalyticsValidationError('Event must be an object');
     }
@@ -138,7 +137,6 @@ function normalizeEvent(input, { receivedAt }) {
     }
 
     const userEmail = normalizeUserEmail(input.userEmail);
-    const isAnonymous = userEmail === null;
 
     return {
         id: randomUUID(),
@@ -146,9 +144,7 @@ function normalizeEvent(input, { receivedAt }) {
         name: normalizeName(input.name),
         properties: normalizeProperties(input.properties),
         userEmail,
-        isAnonymous,
         created: normalizeCreated(input.created),
-        receivedAt,
     };
 }
 
@@ -156,14 +152,13 @@ function normalizeEvent(input, { receivedAt }) {
  * Валидирует и нормализует тело запроса аналитики.
  *
  * Принимает одно событие или массив событий.
- * Добавляет `id`, `userEmail`, `isAnonymous`, `created` и `receivedAt`.
+ * Добавляет `id`, `userEmail` и `created`.
  *
  * @param {unknown} payload Тело запроса.
- * @param {{ receivedAt: string }} context Время получения события сервером.
  * @returns {Array<object>} Нормализованные события.
  * @throws {AnalyticsValidationError} Если тело запроса или хотя бы одно событие некорректны.
  */
-function normalizeEvents(payload, context) {
+function normalizeEvents(payload) {
     const rawEvents = extractRawEvents(payload);
 
     if (rawEvents.length === 0) {
@@ -172,7 +167,7 @@ function normalizeEvents(payload, context) {
 
     return rawEvents.map((event, index) => {
         try {
-            return normalizeEvent(event, context);
+            return normalizeEvent(event);
         } catch (error) {
             if (error instanceof AnalyticsValidationError) {
                 error.message = `Event #${index}: ${error.message}`;

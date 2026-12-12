@@ -12,8 +12,10 @@ export default function Header(props: Readonly<IProps>) {
     const { className } = props;
     const {
         email,
+        isAdmin,
         isLoggedIn,
         onLogin,
+        onClickAnalytics,
         onLogout,
     } = usePresenter();
 
@@ -26,6 +28,15 @@ export default function Header(props: Readonly<IProps>) {
                         E-mail: { email }
                     </div>
                     <div className={ styles.buttons }>
+                        {
+                            isAdmin &&
+                            <Button
+                                className={ styles.button }
+                                onClick={ onClickAnalytics }
+                            >
+                                Аналитика
+                            </Button>
+                        }
                         <Button
                             className={ styles.button }
                             onClick={ onLogout }

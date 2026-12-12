@@ -2,10 +2,14 @@ import {
     createRouter,
     createRootRoute,
     createRoute,
+    redirect,
 } from '@tanstack/react-router';
 import ShowListPage from './pages/ShowListPage';
 import LoginPage from './pages/LoginPage';
+import AnalyticsPage from './pages/AnalyticsPage';
 import App from './App';
+import useUserStore from '@store/userStore';
+import checkIsAdmin from '@tasks/checkIsAdmin';
 import trackAnalyticsEvent from '@tasks/trackAnalyticsEvent';
 
 const rootRoute = createRootRoute({ component: App });
@@ -22,7 +26,24 @@ const loginRoute = createRoute({
     component: LoginPage,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, loginRoute]);
+const analyticsRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/analytics',
+    component: AnalyticsPage,
+    beforeLoad: () => {
+        const email = useUserStore.getState().user?.email ?? null;
+
+        if (!checkIsAdmin(email)) {
+            throw redirect({ to: '/' });
+        }
+    },
+});
+
+const routeTree = rootRoute.addChildren([
+    indexRoute,
+    loginRoute,
+    analyticsRoute,
+]);
 
 const router = createRouter({ routeTree });
 

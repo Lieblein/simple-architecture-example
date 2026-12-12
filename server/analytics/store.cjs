@@ -9,13 +9,7 @@ const path = require('path');
  * @returns {number}
  */
 function compareEvents(a, b) {
-    const byCreated = new Date(b.created) - new Date(a.created);
-
-    if (byCreated !== 0) {
-        return byCreated;
-    }
-
-    return new Date(b.receivedAt) - new Date(a.receivedAt);
+    return new Date(b.created) - new Date(a.created);
 }
 
 /**
@@ -129,7 +123,7 @@ function createAnalyticsStore({ filePath }) {
     /**
      * Возвращает все события всех пользователей без фильтров.
      *
-     * Сортировка: `created` по убыванию, затем `receivedAt` по убыванию.
+     * Сортировка: `created` по убыванию.
      *
      * @returns {{ total: number, items: Array<object> }}
      */

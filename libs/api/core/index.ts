@@ -7,13 +7,13 @@ interface IRequestOptions {
     userEmail?: string | null;
 }
 
-export async function sendRequest<Response>(
+export async function sendRequest<TResponse>(
     method: RequestMethod,
     url: string,
     access_token: string | null,
     body?: object,
     options: IRequestOptions = {},
-): Promise<Response> {
+): Promise<TResponse> {
     const headers: Record<string, string> = {};
 
     if (body) {
@@ -24,16 +24,23 @@ export async function sendRequest<Response>(
         headers['Authorization'] = `Bearer ${access_token}`;
     }
 
+    const userEmail = options.userEmail ?? null;
+
     try {
         const response = await fetch(
             url,
             {
                 method,
-                signal: options?.abortControllerSignal,
+                signal: options.abortControllerSignal,
                 headers: Object.keys(headers).length > 0 ? headers : undefined,
                 body: body ? JSON.stringify(body) : undefined,
             },
         );
+
+        if (!response.ok) {
+            const message = await response.json();
+            throw new Error(message);
+        }
 
         trackEvent(
             {
@@ -46,13 +53,8 @@ export async function sendRequest<Response>(
                     ok: response.ok,
                 },
             },
-            options.userEmail ?? null,
+            userEmail,
         );
-
-        if (!response.ok) {
-            const message = await response.json();
-            throw new Error(message);
-        }
 
         return await response.json();
     } catch (error) {
@@ -65,11 +67,10 @@ export async function sendRequest<Response>(
                     url,
                     status: null,
                     ok: false,
-                    error: error instanceof Error ? error.message : String(error),
                     aborted: error instanceof Error && error.name === 'AbortError',
                 },
             },
-            options.userEmail ?? null,
+            userEmail,
         );
 
         throw error;
