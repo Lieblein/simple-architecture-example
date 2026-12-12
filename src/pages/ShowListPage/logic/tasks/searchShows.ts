@@ -54,13 +54,18 @@ export default function searchShows(params: ISearchShowsParams) {
                 setIsLoading(true);
 
                 const abortControllerSignal = updateAbortController();
-                const access_token = useUserStore.getState().access_token;
+                const { access_token, user } = useUserStore.getState();
                 const {
                     items,
                     total,
                     size,
                     genres: availableGenres,
-                } = await searchShowsApi(params, access_token, abortControllerSignal);
+                } = await searchShowsApi(
+                    params,
+                    access_token,
+                    abortControllerSignal,
+                    user?.email ?? null,
+                );
 
                 setShows(items);
 

@@ -16,10 +16,12 @@ export default function ShowCard(props: Readonly<IProps>) {
         borderRadius,
         showFavoriteButton,
         showCardHaveMinimalismDesign,
+        onShowCardClick,
     } = usePresenter(props);
 
     return (
         <div
+            onClick={ onShowCardClick }
             className={ classNames(className, styles.card, { [styles.minimalism]: showCardHaveMinimalismDesign }) }
             style={{ borderRadius: borderRadius }}
         >

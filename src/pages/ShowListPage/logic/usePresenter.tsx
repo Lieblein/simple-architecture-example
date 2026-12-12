@@ -1,5 +1,6 @@
 import { useShallow } from 'zustand/shallow';
 import useShowListStore from '@store/showListStore';
+import trackAnalyticsEvent from '@tasks/trackAnalyticsEvent';
 import searchShows from './tasks/searchShows';
 
 export default function usePresenter() {

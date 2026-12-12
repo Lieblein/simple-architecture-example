@@ -2,10 +2,10 @@ export function getItem(key: string): string | null {
     return localStorage.getItem(key);
 }
 
-export function setItem(key: string, value: string): void {
+export function setItem(key: string, value: string) {
     localStorage.setItem(key, value);
 }
 
-export function removeItem(key: string): void {
+export function removeItem(key: string) {
     localStorage.removeItem(key);
 }

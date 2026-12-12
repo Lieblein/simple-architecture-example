@@ -1,5 +1,6 @@
 import useUserStore from '@store/userStore';
 import { useNavigate } from '@tanstack/react-router';
+import trackAnalyticsEvent from '@tasks/trackAnalyticsEvent';
 import logout from './tasks/logout';
 
 export default function usePresenter() {
@@ -7,6 +8,11 @@ export default function usePresenter() {
 
     const navigate = useNavigate();
     const onLogin = () => {
+        trackAnalyticsEvent({
+            type: 'click',
+            name: 'login_button',
+        });
+
         navigate({ to: '/login' });
     };
 

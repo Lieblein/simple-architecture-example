@@ -5,7 +5,7 @@ import { getFavorites } from '@libs/api';
 import { loadFavoritesFromStorage, saveFavoritesToStorage } from '@tasks/favoritesStorage';
 
 export default async function loadFavorites() {
-    const access_token = useUserStore.getState().access_token;
+    const { access_token, user } = useUserStore.getState();
 
     const cachedFavorites = loadFavoritesFromStorage() ?? [];
     if (cachedFavorites.length > 0) {
@@ -14,7 +14,7 @@ export default async function loadFavorites() {
     }
 
     try {
-        const favorites = await getFavorites(access_token);
+        const favorites = await getFavorites(access_token, user?.email ?? null);
 
         const favoriteShows = new Map(favorites.map((show) => [show.id, show]));
         useFavoritesStore.getState().setFavorites(favoriteShows);

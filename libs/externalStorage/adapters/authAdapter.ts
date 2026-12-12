@@ -18,7 +18,7 @@ export function getAuthDataFromStorage(): IStoredAuthData | null {
     }
 }
 
-export function setAuthDataToStorage(user: IUser | null, access_token: string | null): void {
+export function setAuthDataToStorage(user: IUser | null, access_token: string | null) {
     const data: IStoredAuthData = {
         user,
         access_token ,
@@ -26,6 +26,6 @@ export function setAuthDataToStorage(user: IUser | null, access_token: string | 
     localStorage.setItem(AUTH_KEY, JSON.stringify(data));
 }
 
-export function removeAuthDataFromStorage(): void {
+export function removeAuthDataFromStorage() {
     localStorage.removeItem(AUTH_KEY);
 }

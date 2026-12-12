@@ -6,7 +6,7 @@ import {
 import ShowListPage from './pages/ShowListPage';
 import LoginPage from './pages/LoginPage';
 import App from './App';
-
+import trackAnalyticsEvent from '@tasks/trackAnalyticsEvent';
 
 const rootRoute = createRootRoute({ component: App });
 
@@ -25,6 +25,38 @@ const loginRoute = createRoute({
 const routeTree = rootRoute.addChildren([indexRoute, loginRoute]);
 
 const router = createRouter({ routeTree });
+
+let lastTrackedHref: string | null = null;
+
+const trackPageView = (pathname: string, href: string, search: string) => {
+    if (href === lastTrackedHref) {
+        return;
+    }
+
+    lastTrackedHref = href;
+
+    trackAnalyticsEvent({
+        type: 'page_view',
+        name: pathname,
+        properties: {
+            path: pathname,
+            search,
+        },
+    });
+};
+
+router.subscribe(
+    'onResolved',
+    ({ toLocation }) => {
+        trackPageView(toLocation.pathname, toLocation.href, toLocation.searchStr);
+    },
+);
+
+trackPageView(
+    router.state.location.pathname,
+    router.state.location.href,
+    router.state.location.searchStr,
+);
 
 export default router;
 

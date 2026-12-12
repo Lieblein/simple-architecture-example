@@ -6,14 +6,14 @@ import { toggleFavorite as toggleFavoriteApi } from '@libs/api';
 import { saveFavoritesToStorage } from '@tasks/favoritesStorage';
 
 export default async function toggleFavorite(show: IShow, newIsFavorite: boolean) {
-    const access_token = useUserStore.getState().access_token;
+    const { access_token, user } = useUserStore.getState();
     if (!access_token) {
         addNotification('Войдите, чтобы добавлять в избранное', 'error');
         return;
     }
 
     try {
-        await toggleFavoriteApi(show, newIsFavorite, access_token);
+        await toggleFavoriteApi(show, newIsFavorite, access_token, user?.email ?? null);
 
         addNotification(
             newIsFavorite

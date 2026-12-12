@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import random from 'lodash/random';
 import { calculateBorderRadius } from '@tasks/calculateBorderRadius';
+import trackAnalyticsEvent from '@tasks/trackAnalyticsEvent';
 import validateEmail from './tasks/validateEmail';
 import login from './tasks/login';
 import { useNavigate } from '@tanstack/react-router';
@@ -20,6 +21,12 @@ export default function usePresenter() {
     const onChangeEmail = (value: string) => {
         setEmail(value);
         setError(validateEmail(value));
+
+        trackAnalyticsEvent({
+            type: 'input',
+            name: 'email',
+            properties: { value },
+        });
     };
 
     const [isFetching, setIsFetching] = useState(false);
@@ -30,6 +37,13 @@ export default function usePresenter() {
 
         const error = validateEmail(email);
         setError(error);
+
+        trackAnalyticsEvent({
+            type: 'click',
+            name: 'login_submit',
+            properties: { valid: error === null },
+        });
+
         if (error) {
             return;
         }

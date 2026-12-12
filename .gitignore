@@ -28,5 +28,8 @@ dist-ssr
 *.sln
 *.sw?
 
+# Analytics data
+server/data/
+
 # AI
 .kilo/*

@@ -21,6 +21,7 @@ export async function searchShows(
     params: ISearchShowsParams,
     access_token: string | null,
     abortControllerSignal?: AbortSignal,
+    userEmail: string | null = null,
 ): Promise<ISearchShowsResponse> {
     const { query, page, genres } = params;
 
@@ -39,6 +40,6 @@ export async function searchShows(
         `/api/search/show?${queryParams.toString()}`,
         access_token,
         undefined,
-        { abortControllerSignal },
+        { abortControllerSignal, userEmail },
     );
 }

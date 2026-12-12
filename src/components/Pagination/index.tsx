@@ -1,4 +1,4 @@
-import classNames from '@libs/classNames';
+﻿import classNames from '@libs/classNames';
 import { type IProps } from './types';
 import usePresenter from './logic/usePresenter';
 import styles from './pagination.module.css';
@@ -7,18 +7,20 @@ export default function Pagination(props: Readonly<IProps>) {
     const {
         className,
         pagination: { activePage, totalPages },
-        onChangeActivePage,
     } = props;
-
-    if (totalPages <= 1) {
-        return null;
-    }
 
     const {
         pageRange,
         canGoNext,
         canGoPrev,
+        goToPrevPage,
+        goToNextPage,
+        goToPage,
     } = usePresenter(props);
+
+    if (totalPages <= 1) {
+        return null;
+    }
 
     return (
         <div className={ classNames(styles.pagination, className) }>
@@ -26,7 +28,7 @@ export default function Pagination(props: Readonly<IProps>) {
                 type='button'
                 className={ classNames(styles.button, styles.arrowButton) }
                 disabled={ !canGoPrev }
-                onClick={ () => onChangeActivePage(activePage - 1) }
+                onClick={ goToPrevPage }
                 title='Предыдущая страница'
             >
                 <svg
@@ -61,7 +63,7 @@ export default function Pagination(props: Readonly<IProps>) {
                             key={ page }
                             type='button'
                             className={ classNames(styles.button, styles.pageButton, { [styles.active]: isActive }) }
-                            onClick={ () => onChangeActivePage(page) }
+                            onClick={ () => goToPage(page) }
                             disabled={ isActive }
                         >
                             { page }
@@ -74,7 +76,7 @@ export default function Pagination(props: Readonly<IProps>) {
                 type='button'
                 className={ classNames(styles.button, styles.arrowButton) }
                 disabled={ !canGoNext }
-                onClick={ () => onChangeActivePage(activePage + 1) }
+                onClick={ goToNextPage }
                 title='Следующая страница'
             >
                 <svg

@@ -7,7 +7,7 @@ import FavoriteList from './FavoriteList';
 
 export default function FavoritesButton() {
     const {
-        click,
+        openFavorites,
         popoverOpen,
         closePopover,
         favoriteCount,
@@ -23,7 +23,7 @@ export default function FavoritesButton() {
         <>
             <Button
                 className={ styles.button }
-                onClick={ click }
+                onClick={ openFavorites }
                 ref={ buttonRef }
             >
                 { favoriteCount }

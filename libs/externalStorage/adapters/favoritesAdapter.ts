@@ -23,7 +23,7 @@ export function getFavoritesFromStorage(email: string | null): IShow[] | null {
 export function saveFavoritesToStorage(
     favoriteShows: Map<number, IShow> | IShow[],
     email: string | null,
-): void {
+) {
     if (!email) return;
 
     const favoriteShowArray = favoriteShows instanceof Map ? Array.from(favoriteShows.values()) : favoriteShows;
@@ -31,7 +31,7 @@ export function saveFavoritesToStorage(
     setItem(getFavoritesKey(email), data);
 }
 
-export function clearFavoritesFromStorage(email: string | null): void {
+export function clearFavoritesFromStorage(email: string | null) {
     if (!email) return;
     removeItem(getFavoritesKey(email));
 }

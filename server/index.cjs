@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const { createAnalyticsRouter } = require('./analytics/index.cjs');
 
 const app = express();
 app.use(cors());
@@ -8,6 +9,8 @@ app.use(express.json());
 const featureFlags = {
     showCardHaveMinimalismDesign: true,
 };
+
+const users = new Map();
 
 app.get('/api/feature-flags', (req, res) => {
     res.setHeader('Content-Type', 'text/event-stream');
@@ -90,6 +93,11 @@ function getUserIdFromAuth(req) {
     const user = users.get(token);
     return user ? token : null;
 }
+
+app.use(
+    '/api/analytics',
+    createAnalyticsRouter(),
+);
 
 app.get('/api/search/show', async (req, res) => {
     const {
@@ -189,8 +197,6 @@ app.delete('/api/favorite/:showId', (req, res) => {
 
     res.json({ isFavorite: false, showId: id });
 });
-
-const users = new Map();
 
 app.post('/api/login', (req, res) => {
     const { email } = req.body;
